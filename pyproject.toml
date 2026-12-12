@@ -1,0 +1,12 @@
+[tool.pylint.main]
+load-plugins = ["pylint_django"]
+django-settings-module = "config.settings"
+max-line-length = 120
+ignore-paths = ["crm/migrations/.*"]
+
+[tool.pylint.messages_control]
+disable = [
+    "import-outside-toplevel",
+    "too-few-public-methods",
+    "too-many-ancestors",
+]

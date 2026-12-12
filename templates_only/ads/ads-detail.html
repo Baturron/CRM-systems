@@ -9,9 +9,27 @@
             <div class="card-body">
                 <h5 class="card-title fw-bold">{{ object.name }}</h5>
                 <p class="card-text">{{ object.product.name }}</p>
+                <p>Канал: {{ object.channel }}</p>
+                <p>Статус: {{ object.get_status_display }}</p>
+                {% if object.started_at %}<p>Запущена: {{ object.started_at }}</p>{% endif %}
+                {% if object.completed_at %}<p>Завершена: {{ object.completed_at }}</p>{% endif %}
                 <div class="d-flex justify-content-end fw-bold">{{ object.budget }}руб</div>
                 <div class="d-flex justify-content-center fw-bold">
-                    <a href="/ads/{{ object.pk }}/edit" class="btn btn-primary">Редактировать</a>
+                    {% if perms.crm.change_advertisement %}<a href="/ads/{{ object.pk }}/edit/" class="btn btn-primary">Редактировать</a>{% endif %}
+                    {% if perms.crm.delete_advertisement %}<a href="/ads/{{ object.pk }}/delete/" class="btn btn-danger ms-2">Удалить</a>{% endif %}
+                </div>
+                <div class="d-flex justify-content-center mt-3">
+                    {% if perms.crm.change_advertisement and object.status == "draft" %}
+                    <form method="post" action="/ads/{{ object.pk }}/start/">
+                        {% csrf_token %}
+                        <button class="btn btn-success" type="submit">Запустить кампанию</button>
+                    </form>
+                    {% elif perms.crm.change_advertisement and object.status == "active" %}
+                    <form method="post" action="/ads/{{ object.pk }}/complete/">
+                        {% csrf_token %}
+                        <button class="btn btn-warning" type="submit">Завершить кампанию</button>
+                    </form>
+                    {% endif %}
                 </div>
             </div>
         </div>

@@ -10,8 +10,10 @@
                 <h5 class="card-title fw-bold">{{ object.name }}</h5>
                 <p class="card-text">{{ object.product.name }}. С {{ object.start_date }} по {{ object.end_date }}</p>
                 <div class="d-flex justify-content-end fw-bold">{{ object.cost }}руб</div>
+                {% if object.document %}<p><a href="{{ object.document.url }}">Скачать документ</a></p>{% endif %}
                 <div class="d-flex justify-content-center fw-bold">
-                    <a href="/contracts/{{ object.pk }}/edit" class="btn btn-primary">Редактировать</a>
+                    {% if perms.crm.change_contract %}<a href="/contracts/{{ object.pk }}/edit/" class="btn btn-primary">Редактировать</a>{% endif %}
+                    {% if perms.crm.delete_contract %}<a href="/contracts/{{ object.pk }}/delete/" class="btn btn-danger ms-2">Удалить</a>{% endif %}
                 </div>
             </div>
         </div>
