@@ -2,7 +2,10 @@ __pycache__/
 *.py[cod]
 .venv/
 db.sqlite3
-media/
+media/*
+!media/
+!media/contracts/
+!media/contracts/demo-contract.txt
 staticfiles/
 .env
 .pylint.d/

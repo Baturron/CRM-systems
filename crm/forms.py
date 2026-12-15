@@ -2,7 +2,11 @@
 
 from django import forms
 
-from .models import Advertisement, Contract, Customer, Lead, Product
+from advertisements.models import Advertisement
+from contracts.models import Contract
+from customers.models import Customer
+from leads.models import Lead
+from products.models import Product
 
 
 class ProductForm(forms.ModelForm):

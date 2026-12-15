@@ -4,7 +4,7 @@
 <h2 class="fw-bold">Рекламные кампании</h2>
 <div class="row bg-white px-3 py-3 mx-2 my-5 rounded pb-5 shadow-lg">
     <div class="hstack gap-3 pb-4">
-        {% if perms.crm.add_advertisement %}<a href="/ads/new/" class="btn btn-success p-2">Создать</a>{% endif %}
+        {% if perms.advertisements.add_advertisement %}<a href="/ads/new/" class="btn btn-success p-2">Создать</a>{% endif %}
         <a href="/ads/statistic/" class="btn btn-primary p-2">Статистика</a>
     </div>
     <div class="col">
@@ -15,18 +15,18 @@
                     {{ ad.name }} — {{ ad.get_status_display }}
                 </a>
                 <span class="d-flex gap-2">
-                    {% if perms.crm.change_advertisement and ad.status == "draft" %}
+                    {% if perms.advertisements.change_advertisement and ad.status == "draft" %}
                     <form method="post" action="/ads/{{ ad.pk }}/start/">
                         {% csrf_token %}
                         <button class="btn btn-success" type="submit">Запустить</button>
                     </form>
-                    {% elif perms.crm.change_advertisement and ad.status == "active" %}
+                    {% elif perms.advertisements.change_advertisement and ad.status == "active" %}
                     <form method="post" action="/ads/{{ ad.pk }}/complete/">
                         {% csrf_token %}
                         <button class="btn btn-warning" type="submit">Завершить</button>
                     </form>
                     {% endif %}
-                    {% if perms.crm.delete_advertisement %}
+                    {% if perms.advertisements.delete_advertisement %}
                     <a href="/ads/{{ ad.pk }}/delete/" class="btn btn-danger">Удалить</a>
                     {% endif %}
                 </span>

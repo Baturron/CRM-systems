@@ -6,23 +6,32 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('crm', '0001_initial'),
+        ("crm", "0001_initial"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='advertisement',
-            name='completed_at',
-            field=models.DateTimeField(blank=True, null=True, verbose_name='Завершена'),
+            model_name="advertisement",
+            name="completed_at",
+            field=models.DateTimeField(blank=True, null=True, verbose_name="Завершена"),
         ),
         migrations.AddField(
-            model_name='advertisement',
-            name='started_at',
-            field=models.DateTimeField(blank=True, null=True, verbose_name='Запущена'),
+            model_name="advertisement",
+            name="started_at",
+            field=models.DateTimeField(blank=True, null=True, verbose_name="Запущена"),
         ),
         migrations.AddField(
-            model_name='advertisement',
-            name='status',
-            field=models.CharField(choices=[('draft', 'Черновик'), ('active', 'Активна'), ('completed', 'Завершена')], default='draft', max_length=12, verbose_name='Статус'),
+            model_name="advertisement",
+            name="status",
+            field=models.CharField(
+                choices=[
+                    ("draft", "Черновик"),
+                    ("active", "Активна"),
+                    ("completed", "Завершена"),
+                ],
+                default="draft",
+                max_length=12,
+                verbose_name="Статус",
+            ),
         ),
     ]

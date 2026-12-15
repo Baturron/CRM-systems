@@ -7,7 +7,11 @@ from django.contrib.auth.models import Group
 from django.test import TestCase
 from django.urls import reverse
 
-from .models import Advertisement, Contract, Customer, Lead, Product
+from advertisements.models import Advertisement
+from contracts.models import Contract
+from customers.models import Customer
+from leads.models import Lead
+from products.models import Product
 
 User = get_user_model()
 
@@ -180,9 +184,11 @@ class CrmWorkflowTests(TestCase):
 
     def test_preconfigured_groups_have_expected_permissions(self):
         """Убедиться, что группы получили основные разрешения."""
-        self.assertTrue(
-            self.operator.groups.filter(permissions__codename="view_campaign_statistics").exists()
-        )
-        self.assertTrue(
-            self.manager.groups.filter(permissions__codename="add_customer").exists()
-        )
+        self.assertTrue(self.operator.has_perm("leads.add_lead"))
+        self.assertFalse(self.operator.has_perm("leads.change_lead"))
+        self.assertTrue(self.operator.has_perm("advertisements.view_campaign_statistics"))
+        self.assertTrue(self.marketer.has_perm("products.add_product"))
+        self.assertTrue(self.marketer.has_perm("advertisements.change_advertisement"))
+        self.assertTrue(self.manager.has_perm("leads.change_lead"))
+        self.assertTrue(self.manager.has_perm("customers.add_customer"))
+        self.assertTrue(self.manager.has_perm("advertisements.view_campaign_statistics"))
