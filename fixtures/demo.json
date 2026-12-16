@@ -1,0 +1,58 @@
+[
+  {
+    "model": "products.product",
+    "pk": 1,
+    "fields": {
+      "name": "Бизнес-консультация",
+      "description": "Анализ и консультация по улучшению бизнес-процессов.",
+      "cost": "5000.00"
+    }
+  },
+  {
+    "model": "advertisements.advertisement",
+    "pk": 1,
+    "fields": {
+      "name": "Летняя консультация",
+      "product": 1,
+      "channel": "Яндекс.Директ",
+      "budget": "15000.00",
+      "status": "active",
+      "started_at": "2026-06-01T09:00:00Z",
+      "completed_at": null
+    }
+  },
+  {
+    "model": "leads.lead",
+    "pk": 1,
+    "fields": {
+      "first_name": "Иван",
+      "last_name": "Иванов",
+      "middle_name": "Иванович",
+      "phone": "+79990000001",
+      "email": "ivan@example.com",
+      "advertisement": 1,
+      "created_at": "2026-06-02T10:00:00Z"
+    }
+  },
+  {
+    "model": "contracts.contract",
+    "pk": 1,
+    "fields": {
+      "name": "Договор № 1",
+      "product": 1,
+      "document": "contracts/demo-contract.txt",
+      "start_date": "2026-06-10",
+      "end_date": "2027-06-10",
+      "cost": "5000.00"
+    }
+  },
+  {
+    "model": "customers.customer",
+    "pk": 1,
+    "fields": {
+      "lead": 1,
+      "contract": 1,
+      "converted_at": "2026-06-11T12:00:00Z"
+    }
+  }
+]

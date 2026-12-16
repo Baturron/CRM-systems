@@ -2,7 +2,7 @@
 load-plugins = ["pylint_django"]
 django-settings-module = "config.settings"
 max-line-length = 120
-ignore-paths = ["crm/migrations/.*"]
+ignore-paths = [".*/migrations/.*"]
 
 [tool.pylint.messages_control]
 disable = [

@@ -5,19 +5,24 @@ from functools import cached_property
 
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
-from django.db.models.deletion import ProtectedError
+from django.db import transaction
 from django.db.models import Count, DecimalField, Sum, Value
+from django.db.models.deletion import ProtectedError
 from django.db.models.functions import Coalesce
 from django.http import HttpResponseRedirect
 from django.shortcuts import get_object_or_404
-from django.db import transaction
 from django.urls import reverse_lazy
 from django.utils import timezone
 from django.views import View
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, TemplateView, UpdateView
 
+from advertisements.models import Advertisement
+from contracts.models import Contract
+from customers.models import Customer
+from leads.models import Lead
+from products.models import Product
+
 from .forms import AdvertisementForm, ContractForm, CustomerForm, LeadForm, ProductForm
-from .models import Advertisement, Contract, Customer, Lead, Product
 
 
 class DashboardView(LoginRequiredMixin, TemplateView):
@@ -73,7 +78,7 @@ class ProductListView(CrmListView):
     model = Product
     context_object_name = "products"
     template_name = "products/products-list.html"
-    permission_required = "crm.view_product"
+    permission_required = "products.view_product"
 
 
 class ProductCreateView(CrmCreateView):
@@ -82,7 +87,7 @@ class ProductCreateView(CrmCreateView):
     model = Product
     form_class = ProductForm
     template_name = "products/products-create.html"
-    permission_required = "crm.add_product"
+    permission_required = "products.add_product"
 
 
 class ProductDetailView(CrmDetailView):
@@ -90,7 +95,7 @@ class ProductDetailView(CrmDetailView):
 
     model = Product
     template_name = "products/products-detail.html"
-    permission_required = "crm.view_product"
+    permission_required = "products.view_product"
 
 
 class ProductUpdateView(CrmUpdateView):
@@ -99,7 +104,7 @@ class ProductUpdateView(CrmUpdateView):
     model = Product
     form_class = ProductForm
     template_name = "products/products-edit.html"
-    permission_required = "crm.change_product"
+    permission_required = "products.change_product"
 
 
 class ProductDeleteView(CrmDeleteView):
@@ -108,7 +113,7 @@ class ProductDeleteView(CrmDeleteView):
     model = Product
     template_name = "products/products-delete.html"
     success_url = reverse_lazy("product-list")
-    permission_required = "crm.delete_product"
+    permission_required = "products.delete_product"
 
 
 class AdvertisementListView(CrmListView):
@@ -117,7 +122,7 @@ class AdvertisementListView(CrmListView):
     model = Advertisement
     context_object_name = "ads"
     template_name = "ads/ads-list.html"
-    permission_required = "crm.view_advertisement"
+    permission_required = "advertisements.view_advertisement"
     queryset = Advertisement.objects.select_related("product")
 
 
@@ -127,7 +132,7 @@ class AdvertisementCreateView(CrmCreateView):
     model = Advertisement
     form_class = AdvertisementForm
     template_name = "ads/ads-create.html"
-    permission_required = "crm.add_advertisement"
+    permission_required = "advertisements.add_advertisement"
 
 
 class AdvertisementDetailView(CrmDetailView):
@@ -135,7 +140,7 @@ class AdvertisementDetailView(CrmDetailView):
 
     model = Advertisement
     template_name = "ads/ads-detail.html"
-    permission_required = "crm.view_advertisement"
+    permission_required = "advertisements.view_advertisement"
     queryset = Advertisement.objects.select_related("product")
 
 
@@ -145,7 +150,7 @@ class AdvertisementUpdateView(CrmUpdateView):
     model = Advertisement
     form_class = AdvertisementForm
     template_name = "ads/ads-edit.html"
-    permission_required = "crm.change_advertisement"
+    permission_required = "advertisements.change_advertisement"
 
 
 class AdvertisementDeleteView(CrmDeleteView):
@@ -154,13 +159,13 @@ class AdvertisementDeleteView(CrmDeleteView):
     model = Advertisement
     template_name = "ads/ads-delete.html"
     success_url = reverse_lazy("advertisement-list")
-    permission_required = "crm.delete_advertisement"
+    permission_required = "advertisements.delete_advertisement"
 
 
 class AdvertisementTransitionView(LoginRequiredMixin, PermissionRequiredMixin, View):
     """Запустить кампанию или завершить её допустимым переходом статуса."""
 
-    permission_required = "crm.change_advertisement"
+    permission_required = "advertisements.change_advertisement"
     transition = None
 
     @transaction.atomic
@@ -193,7 +198,7 @@ class AdvertisementStatisticsView(LoginRequiredMixin, PermissionRequiredMixin, L
     model = Advertisement
     context_object_name = "ads"
     template_name = "ads/ads-statistic.html"
-    permission_required = "crm.view_campaign_statistics"
+    permission_required = "advertisements.view_campaign_statistics"
 
     def get_queryset(self):
         """Подсчитать лиды, клиентов, продажи и доход к бюджету."""
@@ -219,7 +224,7 @@ class LeadListView(CrmListView):
     model = Lead
     context_object_name = "leads"
     template_name = "leads/leads-list.html"
-    permission_required = "crm.view_lead"
+    permission_required = "leads.view_lead"
     queryset = Lead.objects.select_related("advertisement")
 
 
@@ -229,7 +234,7 @@ class LeadCreateView(CrmCreateView):
     model = Lead
     form_class = LeadForm
     template_name = "leads/leads-create.html"
-    permission_required = "crm.add_lead"
+    permission_required = "leads.add_lead"
 
 
 class LeadDetailView(CrmDetailView):
@@ -237,7 +242,7 @@ class LeadDetailView(CrmDetailView):
 
     model = Lead
     template_name = "leads/leads-detail.html"
-    permission_required = "crm.view_lead"
+    permission_required = "leads.view_lead"
     queryset = Lead.objects.select_related("advertisement")
 
 
@@ -247,7 +252,7 @@ class LeadUpdateView(CrmUpdateView):
     model = Lead
     form_class = LeadForm
     template_name = "leads/leads-edit.html"
-    permission_required = "crm.change_lead"
+    permission_required = "leads.change_lead"
 
 
 class LeadDeleteView(CrmDeleteView):
@@ -256,7 +261,7 @@ class LeadDeleteView(CrmDeleteView):
     model = Lead
     template_name = "leads/leads-delete.html"
     success_url = reverse_lazy("lead-list")
-    permission_required = "crm.delete_lead"
+    permission_required = "leads.delete_lead"
 
 
 class ContractListView(CrmListView):
@@ -265,7 +270,7 @@ class ContractListView(CrmListView):
     model = Contract
     context_object_name = "contracts"
     template_name = "contracts/contracts-list.html"
-    permission_required = "crm.view_contract"
+    permission_required = "contracts.view_contract"
     queryset = Contract.objects.select_related("product")
 
 
@@ -275,7 +280,7 @@ class ContractCreateView(CrmCreateView):
     model = Contract
     form_class = ContractForm
     template_name = "contracts/contracts-create.html"
-    permission_required = "crm.add_contract"
+    permission_required = "contracts.add_contract"
 
 
 class ContractDetailView(CrmDetailView):
@@ -283,7 +288,7 @@ class ContractDetailView(CrmDetailView):
 
     model = Contract
     template_name = "contracts/contracts-detail.html"
-    permission_required = "crm.view_contract"
+    permission_required = "contracts.view_contract"
     queryset = Contract.objects.select_related("product")
 
 
@@ -293,7 +298,7 @@ class ContractUpdateView(CrmUpdateView):
     model = Contract
     form_class = ContractForm
     template_name = "contracts/contracts-edit.html"
-    permission_required = "crm.change_contract"
+    permission_required = "contracts.change_contract"
 
 
 class ContractDeleteView(CrmDeleteView):
@@ -302,7 +307,7 @@ class ContractDeleteView(CrmDeleteView):
     model = Contract
     template_name = "contracts/contracts-delete.html"
     success_url = reverse_lazy("contract-list")
-    permission_required = "crm.delete_contract"
+    permission_required = "contracts.delete_contract"
 
 
 class CustomerListView(CrmListView):
@@ -311,7 +316,7 @@ class CustomerListView(CrmListView):
     model = Customer
     context_object_name = "customers"
     template_name = "customers/customers-list.html"
-    permission_required = "crm.view_customer"
+    permission_required = "customers.view_customer"
     queryset = Customer.objects.select_related("lead", "contract")
 
 
@@ -321,7 +326,7 @@ class CustomerCreateView(CrmCreateView):
     model = Customer
     form_class = CustomerForm
     template_name = "customers/customers-create.html"
-    permission_required = "crm.add_customer"
+    permission_required = "customers.add_customer"
 
     @cached_property
     def lead(self):
@@ -352,7 +357,7 @@ class CustomerDetailView(CrmDetailView):
 
     model = Customer
     template_name = "customers/customers-detail.html"
-    permission_required = "crm.view_customer"
+    permission_required = "customers.view_customer"
     queryset = Customer.objects.select_related("lead", "contract")
 
 
@@ -362,7 +367,7 @@ class CustomerUpdateView(CrmUpdateView):
     model = Customer
     form_class = CustomerForm
     template_name = "customers/customers-edit.html"
-    permission_required = "crm.change_customer"
+    permission_required = "customers.change_customer"
     queryset = Customer.objects.select_related("lead")
 
 
@@ -372,4 +377,4 @@ class CustomerDeleteView(CrmDeleteView):
     model = Customer
     template_name = "customers/customers-delete.html"
     success_url = reverse_lazy("customer-list")
-    permission_required = "crm.delete_customer"
+    permission_required = "customers.delete_customer"

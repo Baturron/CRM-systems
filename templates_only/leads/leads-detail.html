@@ -11,8 +11,8 @@
                 <p class="card-text">{{ object.phone }}</p>
                 <div class="d-flex justify-content-end fw-bold">{{ object.email }}</div>
                 <div class="d-flex justify-content-center fw-bold">
-                    {% if perms.crm.change_lead %}<a href="/leads/{{ object.pk }}/edit/" class="btn btn-primary">Редактировать</a>{% endif %}
-                    {% if perms.crm.delete_lead %}<a href="/leads/{{ object.pk }}/delete/" class="btn btn-danger ms-2">Удалить</a>{% endif %}
+                    {% if perms.leads.change_lead %}<a href="/leads/{{ object.pk }}/edit/" class="btn btn-primary">Редактировать</a>{% endif %}
+                    {% if perms.leads.delete_lead %}<a href="/leads/{{ object.pk }}/delete/" class="btn btn-danger ms-2">Удалить</a>{% endif %}
                 </div>
             </div>
         </div>
